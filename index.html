@@ -98,7 +98,7 @@ dialog{border:0;border-radius:20px;padding:22px;width:min(560px,calc(100vw - 24p
 .huge{width:100%;min-height:60px;font-size:20px;border-radius:14px;margin-bottom:16px}
 .meal>div{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}.meal .dish{width:auto;margin:0;min-height:44px}.meal .plus{width:44px;margin:0;padding:0;font-size:20px;border-style:solid;border-color:transparent;background:none}.full .dish{flex:1 1 100%}.full .plus{flex:1 1 100%;border:1.5px dashed var(--line)}#need .strip{margin-top:18px}
 .mon{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px;text-align:center}.mon span{font-size:13px;color:var(--mut)}.mon button{padding:4px 0;min-height:50px;border-color:transparent;display:flex;flex-direction:column;align-items:center;gap:3px}.mon .t{background:var(--soft)}.mon [aria-pressed=true]{background:var(--ink);color:var(--bg)}.mon [aria-pressed=true] u{background:var(--bg)}.mon em{display:flex;gap:3px;height:6px}.mon u{width:6px;height:6px;border-radius:50%;background:var(--red)}
-#addp{margin-bottom:16px}#ptabs{margin-bottom:4px}#fridges h3{margin:20px 0 10px}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;line-height:1.25;text-align:center;min-width:0}.tile i{font-style:normal;font-size:30px;line-height:1.2}.tile b{max-width:100%;overflow-wrap:anywhere;word-break:keep-all}.tile span,.tile small{font-size:13px;font-weight:400}.tile.near{border-color:var(--red)}.foot{margin-top:22px;justify-content:space-between}.foot .x{padding-inline:0}.first .x{width:100%}.first .huge{margin-bottom:6px}
+#addp{margin-bottom:16px}#ptabs{margin-bottom:4px}#fridges h3{margin:20px 0 10px}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;line-height:1.25;text-align:center;min-width:0}.ic{display:block;width:1.2em;height:1.2em}.ck .nm i{width:32px;display:flex;justify-content:center;flex:none}.tile i{height:40px;display:flex;align-items:center;font-style:normal;font-size:30px;line-height:1.2}.tile b{max-width:100%;overflow-wrap:anywhere;word-break:keep-all}.tile span,.tile small{font-size:13px;font-weight:400}.tile.near{border-color:var(--red)}.foot{margin-top:22px;justify-content:space-between}.foot .x{padding-inline:0}.first .x{width:100%}.first .huge{margin-bottom:6px}
 .ck{display:grid;grid-template-columns:minmax(0,1fr) 44px 62px 44px;align-items:center;border-top:1px solid var(--line);padding:4px 0}.ck button{padding:0;font-size:20px}.ck .nm{display:flex;align-items:center;word-break:keep-all;line-height:1.25;border:0;background:none;text-align:left;font-size:16px;color:var(--mut)}.ck .nm i{font-style:normal;font-size:22px;margin-right:8px}.ck output{text-align:center;color:var(--mut)}.ck.on .nm,.ck.on output{color:var(--ink);font-weight:700}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.duo button{min-height:52px;padding:8px}#nshop .list,#shop{margin-block:6px 0}#shopact{margin-top:14px}#shopact .p{width:100%;min-height:52px}
 #kinds{margin-top:12px}.kg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kg button{min-height:72px;font-size:17px;border-radius:14px}.kg small{display:block;font-size:13px;font-weight:400;color:var(--mut)}#cards{margin-top:10px}.rc{border-bottom:1px solid var(--line)}.rh{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;border:0;background:none;padding:8px 2px;min-height:54px;text-align:left}.rh b{font-weight:500;font-size:17px}.rh small{font-size:14px;flex:none}.rb{display:grid;gap:10px;padding:0 2px 16px}
@@ -374,9 +374,372 @@ const mon=()=>{const d=new Date();return plus(today(),-((d.getDay()+6)%7)+wk*7)}
 const wkOf=d=>{const b=plus(today(),-((new Date().getDay()+6)%7));return Math.floor(Math.round((pd(d)-pd(b))/864e5)/7)};
 let vw=['d','w','m'].includes(ls(KEY+'-vw'))?ls(KEY+'-vw'):'w',sel=today(),rxo='',pf='',adF=false,adS=false,CK={};
 const monthDays=m=>{const a=[];for(let d=m+'-01';d.slice(0,7)===m;d=plus(d,1))a.push(d);return a},shown=()=>vw==='d'?[sel]:vw==='m'?monthDays(sel.slice(0,7)):week(),DOW='일월화수목금토';
-const CATS=[['채소·과일','🥬'],['고기·생선','🥩'],['계란·두부·우유','🥚'],['김치·가공식품','🥫'],['쌀·면·마른 재료','🍚'],['음료·술','🥤'],['양념','🧂'],['그 밖에','🛒']];
-const EMO={맥주:'🍺',캔맥주:'🍺',병맥주:'🍺',생맥주:'🍺',소주:'🍶',막걸리:'🍶',청주:'🍶',와인:'🍷',위스키:'🥃',생수:'💧',물:'💧',커피:'☕',주스:'🧃',오렌지주스:'🧃',두유:'🥛',두부:'<svg viewBox="0 0 32 32" width="1em" height="1em" style="vertical-align:-.15em"><g stroke="#8a8577" stroke-width="1.3" stroke-linejoin="round"><path d="M3 12 13 6l16 4-10 7z" fill="#fffef8"/><path d="M3 12v9l16 6V17z" fill="#f4efdf"/><path d="M19 17v10l10-8v-9z" fill="#e2dbc5"/></g></svg>',버터:'🧈',애호박:'🥒',콩나물:'🌱',시금치:'🌿',깻잎:'🌿',미역:'🌿',김치:'🥬',어묵:'🍢',휴지:'🧻',키친타월:'🧻',세제:'🧼',꿀:'🍯',계란:'🥚',맥반석계란:'🥚',양파:'🧅',마늘:'🧄',감자:'🥔',고구마:'🍠',당근:'🥕',오이:'🥒',버섯:'🍄',가지:'🍆',청양고추:'🌶️',브로콜리:'🥦',토마토:'🍅',사과:'🍎',바나나:'🍌',딸기:'🍓',포도:'🍇',귤:'🍊',우유:'🥛',치즈:'🧀',소시지:'🌭',만두:'🥟',라면:'🍜',소면:'🍜',국수:'🍜',고등어:'🐟',멸치:'🐟',오징어:'🦑',진미채:'🦑',새우:'🦐',돼지고기:'🥓',닭고기:'🍗',닭가슴살:'🍗',김:'🍙',식빵:'🍞',빵:'🍞'};
-const catOf=n=>{const k=canon(n);return /맥주|소주|막걸리|와인|위스키|청주|하이볼|음료|콜라|사이다|주스|쥬스|탄산|생수|^물$|커피|두유|식혜|(녹|홍|보리|옥수수|유자)차$/.test(k)?5:/^(꽃|맛)?소금$|후추|설탕|(고추|된|쌈|간|초)장$|고춧가루|식초|액젓|새우젓|식용유|올리브유|카놀라유|기름$|올리고당|물엿|케첩|마요네즈|소스$|맛술|미림|^꿀$|깨$/.test(k)?6:/계란|달걀|두부|우유|치즈|요거트|요구르트|버터/.test(k)?2:/김치|어묵|소시지|햄|만두|스팸|참치|통조림|베이컨|돈까스|단무지|캔$/.test(k)?3:/고기|삼겹|목살|갈비|닭|오리|정육|차돌|고등어|오징어|멸치|진미채|생선|새우|갈치|연어|조개|바지락|명태|동태|문어|낙지|게$/.test(k)?1:/^쌀|현미|잡곡|라면|소면|국수|파스타|당면|미역|^김$|다시마|밀가루|부침가루|^떡|빵|콩$/.test(k)?4:VEG.includes(k)||/나물|상추|배추|고추|호박|버섯|채소|쌈|파$|미나리|쑥갓|토마토|사과|바나나|귤|배$|포도|딸기|과일|고구마|옥수수|레몬|수박|참외|복숭아/.test(k)?0:7},emo=n=>{const k=canon(n);return EMO[k]||EMO[n]||(/맥주/.test(k)?'🍺':/소주|막걸리/.test(k)?'🍶':/와인/.test(k)?'🍷':CATS[catOf(n)][1])};
+const CATS=[['채소·과일','🥬'],['고기·생선','🥩'],['계란·두부·우유','🥚'],['김치·가공식품','🥫'],['쌀·면·마른 재료','🍚'],['빵·과자·간식','🍪'],['음료·술','🥤'],['양념','🧂'],['그 밖에','🛒']];
+// 재료 그림. SHP는 직접 그린 모양(색만 바꿔 여러 재료에 쓴다), ICON은 종류 번호|그림|이름들
+const SHP={
+leaf:(a,b)=>`<path d="M14 30c0-8-1-12-2-16h8c-1 4-2 8-2 16z" fill="${b}"/><path d="M12 18C4 17 2 10 5 5c6 1 9 6 7 13zM20 18c8-1 10-8 7-13-6 1-9 6-7 13z" fill="${a}"/><path d="M16 19c-6-5-6-12 0-17 6 5 6 12 0 17z" fill="${a}"/><path d="M16 5v13M8 9l4 8M24 9l-4 8" stroke="${b}" fill="none"/>`,
+perilla:(a,b)=>`<path d="M16 27 13 25 10 25 9 22 6 21 6 18 4 15 6 13 6 10 9 9 11 6 14 5 16 2 18 5 21 6 23 9 26 10 26 13 28 15 26 18 26 21 23 22 22 25 19 25z" fill="${a}"/><path d="M16 31V6M16 12l-6-2M16 12l6-2M16 17l-7-1M16 17l7-1M16 22l-5 0M16 22l5 0" stroke="${b}" stroke-width="1.3" fill="none"/>`,
+napa:(a,b)=>`<path d="M16 2C8 1 3 9 6 18c1 6 4 11 10 11s9-5 10-11C29 9 24 1 16 2z" fill="${a}"/><path d="M16 29c-6 0-7-8-6-15 2 3 3 5 3 8 0-6 1-11 3-15 2 4 3 9 3 15 0-3 1-5 3-8 1 7 0 15-6 15z" fill="${b}"/><path d="M9 9c2 1 3 3 4 5M23 9c-2 1-3 3-4 5M16 7v-3" stroke="${b}" stroke-width="1.3" fill="none"/>`,
+sprig:(a,b)=>`<path d="M14 30 8 9M16 30 16 6M18 30 24 9" stroke="${b}" stroke-width="1.9" fill="none"/>${[[8,7,0],[16,4,0],[24,7,0],[5,13,-60],[12,13,60],[13,10,-60],[19.5,10,60],[20,14,-60],[27,13,60],[8,19,-60],[24,19,60]].map(([x,y,q])=>`<ellipse cx="${x}" cy="${y}" rx="2.1" ry="3.8" fill="${a}" transform="rotate(${q} ${x} ${y})"/>`).join('')}`,
+pump:(a,b)=>`<path d="M15 9c0-3 1-5 4-6l1 2c-2 1-2 2-2 4z" fill="#5a7a3a"/><ellipse cx="8.5" cy="18.5" rx="6" ry="8.5" fill="${a}"/><ellipse cx="23.5" cy="18.5" rx="6" ry="8.5" fill="${a}"/><ellipse cx="16" cy="18.5" rx="6.5" ry="9.8" fill="${b}"/>`,
+cuke:(a,b)=>`<path d="M3 24C8 14 18 6 27 4c4 1 3 5 1 7C22 19 14 26 7 29c-4 0-5-2-4-5z" fill="${a}"/><path d="M8 23c4-6 9-11 15-14" stroke="${b}" stroke-width="1.7" stroke-dasharray="2 2.5" fill="none"/>`,
+stem:(a,b)=>`<path d="M3 26C9 21 19 9 27 3l3 3C24 13 14 24 6 29z" fill="${a}"/><path d="M10 20l3 3M15 15l3 3M20 10l3 3" stroke="${b}" stroke-width="1.4" fill="none"/>`,
+herb:(a,b)=>`<path d="M15 30 11 12M16 30V9M17 30l5-18" stroke="${b}" stroke-width="2" fill="none"/>${[[10,9],[16,6],[22,9],[7,14],[25,14],[13,14],[19,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${a}"/>`).join('')}`,
+thin:(a,b)=>`<path d="M9 3l4 25M13 2l2 26M17 3l-1 25M21 2l-3 26M25 5l-6 23" stroke="${a}" stroke-width="2.4" fill="none"/><path d="M11 20h10v4H11z" fill="${b}"/>`,
+stalk:(a,b)=>`<path d="M13 15 6 3l4 1 5 9 1-11 2 0 1 11 5-9 3-1-7 13z" fill="${a}"/><path d="M12.5 14h7l-.5 13h-6z" fill="${b}"/><path d="M14 27l-1 3M16 27v4M18 27l1 3" stroke="#b9a88a" fill="none"/>`,
+sprout:(a,b)=>`<path d="M6 28C9 20 7 14 9 9M13 29c2-8 0-14 2-21M20 29c0-8 3-13 1-20M27 27c-3-6 0-11-2-16" stroke="${b}" stroke-width="2.2" fill="none"/>${[[9,7],[15,6],[21,7],[25,9]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3.2" ry="2.4" fill="${a}"/>`).join('')}`,
+root:(a,b)=>`<path d="M13 10C9 4 9 3 10 1c3 1 4 4 5 7 0-3 0-6 2-8 2 3 1 6 1 8 1-3 3-6 6-6 0 4-3 6-5 8z" fill="#5a9c3e"/><path d="M9 13c1-5 13-5 14 0 1 7-4 14-7 18-3-4-8-11-7-18z" fill="${a}"/><path d="M9 13c1-5 13-5 14 0-3 3-11 3-14 0z" fill="${b}"/>`,
+long:(a,b)=>`<g transform="rotate(-40 16 16)"><rect x="3" y="10.5" width="26" height="11" rx="5.5" fill="${a}"/><path d="M8 13.500h15" stroke="${b}" stroke-width="2" fill="none"/><path d="M28 13l4 1v4l-4 1z" fill="#6d8f3a"/></g>`,
+chili:(a,b)=>`<path d="M7 7c5-3 9 0 11 5 2 6 5 10 10 13-9 3-17-1-19-9-1-4-1-6-2-9z" fill="${a}"/><path d="M4 3l5 5 4-2c-2-3-5-3-7-2z" fill="${b}"/>`,
+ball:(a,b)=>`<circle cx="16" cy="18" r="11.5" fill="${a}"/><path d="M8 15c1-3 3-4 5-5" stroke="#fff8" stroke-width="2" fill="none"/><path d="M16 8c0-4 4-6 8-5-1 4-4 6-8 5z" fill="${b}"/>`,
+duo:(a,b)=>`<path d="M12 18 18 4l5 13" stroke="${b}" stroke-width="1.8" fill="none"/><circle cx="10" cy="22" r="7" fill="${a}"/><circle cx="23" cy="22" r="7" fill="${a}"/><path d="M6 20c1-2 2-2 3-3M19 20c1-2 2-2 3-3" stroke="#fff8" stroke-width="1.5" fill="none"/>`,
+half:(a,b,c)=>`<circle cx="16" cy="16" r="13" fill="${a}"/><circle cx="16" cy="16" r="10.5" fill="${b}"/>${c?[0,1,2,3,4,5,6,7].map(i=>`<ellipse cx="16" cy="10.5" rx="1" ry="1.9" fill="${c}" transform="rotate(${i*45} 16 16)"/>`).join(''):''}`,
+nut:(a,b)=>`${[[10,11,-30],[21,10,30],[9,21,20],[21,21,-20],[15,16,0]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="5.5" fill="${a}" transform="rotate(${r} ${x} ${y})"/><path d="M${x} ${y-3}v6" stroke="${b}" fill="none" transform="rotate(${r} ${x} ${y})"/>`).join('')}`,
+bean:(a)=>`${[[8,12],[16,9],[24,13],[12,18],[20,18],[7,23],[16,25],[25,23]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.2" ry="3.4" fill="${a}"/><path d="M${x-1.5} ${y-1}h2" stroke="#fff9" fill="none"/>`).join('')}`,
+mush:(a,b)=>`<path d="M12 17h8l1 10c0 3-10 3-10 0z" fill="${b}"/><path d="M3 17C3 8 9 4 16 4s13 4 13 13c0 2-26 2-26 0z" fill="${a}"/>`,
+enoki:(a,b)=>`<path d="M8 10l4 19h8l4-19M12 8l2 20M16 7v21M20 8l-2 20" stroke="${b}" stroke-width="2.6" fill="none"/>${[[7,9],[12,6],[16,4],[20,6],[25,9]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="${a}"/>`).join('')}`,
+belly:(a,b)=>`<g transform="rotate(-8 16 16)"><rect x="3" y="7" width="26" height="18" rx="4" fill="${a}"/><path d="M3 12.500c6-2 10 2 16 0s7-1 10 0M3 18c6-2 10 2 16 0s7-1 10 0" stroke="${b}" stroke-width="2.8" fill="none"/><rect x="3" y="22" width="26" height="3" rx="1.5" fill="${b}"/></g>`,
+steak:(a,b)=>`<path d="M4 14C5 6 14 4 21 6c7 2 9 9 6 14-3 6-9 4-13 6-5 2-11-4-10-12z" fill="${b}"/><path d="M7 14c1-6 7-7 13-5 5 1 6 6 4 10-2 4-7 2-11 4-3 1-7-4-6-9z" fill="${a}"/><path d="M11 13c3-2 5 1 8-1M11 18c3-1 5 1 8-1" stroke="${b}" stroke-width="1.5" fill="none"/>`,
+rolls:(a,b)=>`${[[9,20],[23,20],[16,11]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${b}"/><circle cx="${x}" cy="${y}" r="5.3" fill="${a}"/><path d="M${x-2.5} ${y}a2.5 2.5 0 1 1 2.5 2.5" stroke="${b}" stroke-width="1.5" fill="none"/>`).join('')}`,
+cubes:(a,b)=>`${[[3,14],[17,14],[10,4]].map(([x,y])=>`<rect x="${x}" y="${y}" width="12" height="11" rx="2.5" fill="${a}"/><path d="M${x+2} ${y+4}h8" stroke="${b}" stroke-width="2" fill="none"/>`).join('')}`,
+mince:(a,b)=>`<path d="M2 23h28l-3 5H5z" fill="#eceae4"/><path d="M5 23c-1-5 3-6 4-9 2-5 11-6 14 0 1 3 5 4 4 9z" fill="${a}"/><path d="M9 19c2-2 4 1 6-1s4 1 7-1M12 14c2-2 4 1 7-1" stroke="${b}" stroke-width="1.5" fill="none"/>`,
+bird:(a,b)=>`<path d="M5 19c0-8 6-12 12-11 7 1 11 6 10 12-1 5-6 7-12 7S5 25 5 19z" fill="${a}"/><path d="M20 23c-4 1-7-2-6-6 2-3 7-3 9 0l6 5-2 3-3-1z" fill="${b}"/><path d="M12 8l-1-4 4 2 3-2 0 4z" fill="${b}"/>`,
+fish:(a,b)=>`<path d="M2 16C7 8 17 7 23 14l7-6v16l-7-6C17 25 7 24 2 16z" fill="${a}"/><path d="M4 18c5 5 13 5 18 0-6 1-12 1-18 0z" fill="${b}"/><circle cx="8" cy="14.5" r="1.3" fill="#222"/>`,
+stripe:(a,b)=>`<path d="M2 16C7 8 17 7 23 14l7-6v16l-7-6C17 25 7 24 2 16z" fill="${a}"/><path d="M4 18c5 5 13 5 18 0-6 1-12 1-18 0z" fill="#eef1f2"/><path d="M12 10l1 5M15 10l1 5M18 11l1 4" stroke="${b}" stroke-width="1.5" fill="none"/><circle cx="8" cy="14.5" r="1.3" fill="#222"/>`,
+blade:(a,b)=>`<path d="M2 21C10 12 20 24 30 9c0 10-6 15-14 15-6 0-9-3-14-3z" fill="${a}"/><path d="M5 21c8-4 15 3 23-7" stroke="${b}" stroke-width="1.5" fill="none"/><circle cx="6" cy="20.5" r="1" fill="#222"/>`,
+fillet:(a,b)=>`<path d="M3 20C5 9 16 5 29 8c1 9-6 17-18 18-5 0-9-1-8-6z" fill="${a}"/><path d="M9 11c4 3 5 9 4 14M15 8c4 3 5 9 4 14M21 7c4 3 4 7 4 10" stroke="${b}" stroke-width="1.6" fill="none"/>`,
+small:(a,b)=>`${[[3,8,10],[11,13,-8],[2,18,6],[13,22,-12],[15,5,18]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 2C3-1 8-1 11 2l4-2v5l-4-2C8 5 3 5 0 2z" fill="${a}"/><circle cx="3" cy="1.7" r=".7" fill="${b}"/></g>`).join('')}`,
+shreds:(a,b)=>`<path d="M4 10c6 4 9-5 15 0s6 2 9 1M3 15c6-4 9 5 15 1s7 0 11 1M4 21c6 4 9-4 14-1s7 2 10-1M6 26c5-3 9 2 14-1" stroke="${a}" stroke-width="3" fill="none"/><path d="M6 13c5 2 8-2 13 0M8 23c5 2 8-1 12 0" stroke="${b}" stroke-width="1.5" fill="none"/>`,
+clam:(a,b)=>`<path d="M16 28C6 25 2 18 4 11c4-6 20-6 24 0 2 7-2 14-12 17z" fill="${a}"/><path d="M16 27 8 9M16 27 13 7M16 27 19 7M16 27 24 9" stroke="${b}" stroke-width="1.4" fill="none"/>`,
+mussel:(a,b)=>`<path d="M6 27C2 17 9 5 24 3c5 9 0 23-18 24z" fill="${a}"/><path d="M9 24C8 16 13 9 22 7c2 7-2 15-13 17z" fill="${b}"/>`,
+block:(a,b,c)=>`<path d="M3 12 13 6l16 4-10 7z" fill="${a}"/><path d="M3 12v9l16 6V17z" fill="${b}"/><path d="M19 17v10l10-8v-9z" fill="${c}"/>`,
+eggs:(a,b)=>`<path d="M2 19h28l-3 9H5z" fill="${b}"/>${[8,16,24].map(x=>`<ellipse cx="${x}" cy="16" rx="4.6" ry="6.5" fill="${a}"/>`).join('')}<path d="M2 20h28l-3 8H5z" fill="${b}"/>`,
+egg2:(a,b)=>`<path d="M16 3c7 0 11 10 11 15S22 29 16 29 5 24 5 18 9 3 16 3z" fill="${a}"/><circle cx="16" cy="19" r="6" fill="${b}"/>`,
+sheet:(a,b)=>`<path d="M5 9 21 4l7 17-16 6z" fill="${b}"/><path d="M3 11 20 7l6 17-17 5z" fill="${a}"/><path d="M8 14l12-3M10 19l12-3M12 24l11-3" stroke="${b}" fill="none"/>`,
+wave:(a,b)=>`<path d="M9 30C3 23 13 19 8 12 6 8 8 4 11 2c0 6 6 8 4 14-1 5-4 8 0 14zM19 30c-5-7 4-11 0-17-2-5 1-9 5-11-1 6 4 9 2 14-2 5-5 8-1 14z" fill="${a}"/><path d="M11 6c1 5 3 8 1 13M23 6c0 5 2 8 0 13" stroke="${b}" fill="none"/>`,
+noodle:(a,b)=>`<g transform="rotate(35 16 16)"><path d="M9 2v28M12 2v28M15 2v28M18 2v28M21 2v28M23.5 3v26" stroke="${a}" stroke-width="2.3" fill="none"/><rect x="7" y="13" width="18.5" height="6" rx="1" fill="${b}"/></g>`,
+curl:(a,b)=>`<rect x="4" y="5" width="24" height="22" rx="5" fill="${a}"/><path d="M6 10q3-4 5 0t5 0 5 0 5 0M6 16q3-4 5 0t5 0 5 0 5 0M6 22q3-4 5 0t5 0 5 0 5 0" stroke="${b}" stroke-width="1.8" fill="none"/>`,
+bowl:(a,b)=>`<ellipse cx="16" cy="14" rx="13" ry="6" fill="${b}"/><path d="M3 14h26c0 8-5 14-13 14S3 22 3 14z" fill="${a}"/><path d="M8 13c2-3 5-3 8-2s5-1 8 1" stroke="#fff7" stroke-width="1.5" fill="none"/>`,
+bag:(a,b)=>`<path d="M6 4h20l-1.5 3 2 21h-21l2-21z" fill="${a}"/><path d="M6 4h20l-1.5 3h-17z" fill="#0002"/><ellipse cx="16" cy="18" rx="6.5" ry="6" fill="${b}"/>`,
+sack:(a,b)=>`<path d="M9 8C2 14 2 29 8 29h16c6 0 6-15-1-21z" fill="${a}"/><path d="M10 3h12l-2 6h-8z" fill="${a}"/><path d="M10 8.500h12" stroke="#7a5b34" stroke-width="2" fill="none"/>${[[13,17],[18,16],[15,21],[20,21],[11,22]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.3" ry="2.2" fill="${b}"/>`).join('')}`,
+tin:(a,b)=>`<path d="M4 10v12c0 6 24 6 24 0V10z" fill="${a}"/><ellipse cx="16" cy="10" rx="12" ry="4.5" fill="#e3e6e8"/><ellipse cx="16" cy="10" rx="5" ry="1.7" fill="#aab1b6"/><path d="M4 15c0 5 24 5 24 0v5c0 5-24 5-24 0z" fill="${b}"/>`,
+can:(a,b)=>`<path d="M9 5h14l2 3v17l-2 4H9l-2-4V8z" fill="${a}"/><path d="M9 5h14l2 3H7zM7 25h18l-2 4H9z" fill="#d5d9dc"/><path d="M7 14h18v6H7z" fill="${b}"/>`,
+bottle:(a,b,c)=>`<path d="M13 5h6v5c0 3 4 4 4 8v10c0 3-14 3-14 0V18c0-4 4-5 4-8z" fill="${a}"/><rect x="12.5" y="1" width="7" height="5" rx="1" fill="${c||b}"/><rect x="9" y="18" width="14" height="7" fill="${b}"/>`,
+jar:(a,b)=>`<rect x="6" y="8" width="20" height="21" rx="4" fill="${a}"/><rect x="7" y="3" width="18" height="6" rx="1.5" fill="${b}"/><rect x="9" y="14" width="14" height="9" rx="1" fill="#fff9"/>`,
+tub:(a,b)=>`<path d="M4 11h24l-2 16c0 2-20 2-20 0z" fill="${a}"/><rect x="3" y="6" width="26" height="6" rx="2" fill="${b}"/><rect x="9" y="15" width="14" height="8" rx="2" fill="#fff9"/>`,
+squeeze:(a,b)=>`<path d="M14.5 1h3l1.5 6h-6z" fill="${b}"/><path d="M10 7h12c3 4 2 9 2 14 0 9-16 9-16 0 0-5-1-10 2-14z" fill="${a}"/><ellipse cx="16" cy="19" rx="5" ry="5.5" fill="#fff9"/>`,
+shaker:(a,b)=>`<path d="M10 9h12l2 18c0 3-16 3-16 0z" fill="#eef2f4"/><path d="M9.4 15h13.200L24 27c0 3-16 3-16 0z" fill="${a}"/><path d="M10 9c0-8 12-8 12 0z" fill="${b}"/><path d="M13 6h.1M16 5h.1M19 6h.1" stroke="#fff" stroke-width="1.7" fill="none"/>`,
+box:(a,b)=>`<path d="M5 7 9 3h18l-3 4z" fill="#0003"/><path d="M24 7l3-4v21l-3 5z" fill="#0003"/><path d="M5 7l4-4h18v21l-3 5z" fill="${a}"/><path d="M24 7l3-4v21l-3 5zM5 7l4-4h18l-3 4z" fill="#0002"/><rect x="5" y="7" width="19" height="22" fill="${a}"/><rect x="8" y="12" width="13" height="10" rx="1.5" fill="${b}"/>`,
+carton:(a,b)=>`<path d="M8 11 12 5h9l4 6v18H8z" fill="#fdfdfb"/><path d="M12 2h9v4h-9z" fill="${a}"/><path d="M8 11l4-6h9l4 6z" fill="${a}"/><path d="M8 17h17v7H8z" fill="${b||a}"/>`,
+cup:(a,b)=>`<path d="M6 9h20l-3 19c0 2-14 2-14 0z" fill="${a}"/><ellipse cx="16" cy="9" rx="11" ry="3.5" fill="${b}"/><path d="M8 15h16l-1 6H9z" fill="#fff8"/>`,
+links:(a,b)=>`<path d="M6 8c0 8 4 12 10 12s10-4 10-12" stroke="${a}" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M6 8c0 7 4 10 9 10" stroke="${b}" stroke-width="1.7" stroke-linecap="round" fill="none"/><path d="M8 25h16" stroke="${a}" stroke-width="6" stroke-linecap="round"/><path d="M9 24h9" stroke="${b}" stroke-width="1.5" stroke-linecap="round"/>`,
+sticks:(a,b)=>`${[4,13,22].map(x=>`<rect x="${x}" y="4" width="7" height="24" rx="3.5" fill="${a}"/><path d="M${x+2} 8v14" stroke="${b}" stroke-width="1.5" fill="none"/>`).join('')}`,
+slices:(a,b)=>`${[[11,11],[21,13],[13,21]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="${b}"/><circle cx="${x}" cy="${y}" r="6.3" fill="${a}"/>`).join('')}`,
+moon:(a,b)=>`<path d="M2 21C3 11 9 6 16 6s13 5 14 15c-6 5-22 5-28 0z" fill="${a}"/><path d="M6 14l3 4M10 10l2 5M16 8v6M22 10l-2 5M26 14l-3 4" stroke="${b}" stroke-width="1.7" fill="none"/>`,
+cake:(a,b)=>`<ellipse cx="16" cy="19" rx="13" ry="8" fill="${b}"/><ellipse cx="16" cy="16" rx="13" ry="8" fill="${a}"/><path d="M8 15c3-2 5 1 8-1s5 1 8-1" stroke="${b}" stroke-width="1.6" fill="none"/>`,
+cutlet:(a,b)=>`<path d="M4 16C4 7 13 4 20 6c8 2 10 10 6 16-4 5-22 6-22-6z" fill="${a}"/>${[[10,12],[16,10],[22,13],[12,18],[18,17],[23,19],[16,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3" fill="${b}"/>`).join('')}`,
+roll:(a,b)=>`<rect x="8" y="8" width="20" height="19" rx="2" fill="${a}"/><ellipse cx="10" cy="17.5" rx="5" ry="9.5" fill="${a}"/><ellipse cx="10" cy="17.5" rx="1.8" ry="3.5" fill="${b}"/>`,
+bar:(a,b)=>`<rect x="3" y="9" width="26" height="15" rx="4" fill="${a}"/><rect x="8" y="13" width="16" height="7" rx="3" fill="${b}"/>`,
+ice:(a,b)=>`<rect x="14" y="21" width="4" height="10" rx="2" fill="#d9b382"/><path d="M8 11c0-12 16-12 16 0v12H8z" fill="${a}"/><path d="M13 9v9M19 9v9" stroke="${b}" stroke-width="1.7" fill="none"/>`
+};
+const ICON=`0|stalk:#4d9a3c,#f6f5ea|대파,쪽파,실파,파채
+0|stalk:#3f8f3a,#dfeccb|리크,마늘종,마늘쫑
+0|🧅|양파
+0|ball:#8e4a86,#6b9a45|적양파,자색양파
+0|🧄|마늘,통마늘,깐마늘
+0|🥔|감자
+0|🍠|고구마
+0|🥕|당근
+0|long:#7db84f,#b8dc8c|애호박,주키니
+0|cuke:#4f8f3a,#a9d489|오이,백오이
+0|half:#e08a2c,#f7b84e,#fff1cf|단호박
+0|pump:#e58a2c,#f2a243|늙은호박,호박
+0|root:#fbfaf4,#8fbf62|무,알타리무,총각무,무우
+0|root:#e5e9d0,#9b3f7a|순무,콜라비
+0|root:#a82753,#c9507a|비트
+0|stem:#8a6b4a,#5f4830|우엉
+0|slices:#f1e3cb,#b99a72|연근
+0|stem:#dcc8a2,#b39c70|마,참마
+0|stem:#efe0bd,#c0a368|도라지,더덕
+0|root:#e3c08a,#c99a5a|인삼,홍삼,수삼
+0|nut:#c79a5e,#8f6a38|생강
+0|sprout:#f0c63f,#f7f3e2|콩나물
+0|sprout:#e9efb5,#f8f7ee|숙주,숙주나물
+0|sprout:#5fae45,#e8f1cf|새싹채소,무순,새싹
+0|leaf:#2f7d3a,#8cbf67|시금치
+0|leaf:#5aa53c,#cfe6a0|상추,청상추,로메인
+0|leaf:#8f3b52,#c9dca0|적상추,적근대
+0|leaf:#3c8a3a,#e9f1d6|청경채,근대,아욱
+0|perilla:#3a8a3a,#a9cf86|깻잎,취나물,곰취
+0|napa:#8cc454,#f8f8ea|배추,알배기,알배추,봄동,얼갈이
+0|leaf:#4a8f3a,#b7d892|열무,갓,시래기,우거지,쌈채소,쌈야채,케일,호박잎
+0|🥬|양배추,양상추,샐러드
+0|half:#6b3a7a,#c9a2d1|적양배추,적채
+0|herb:#3d9a45,#7fb75f|고수,파슬리,바질,허브
+0|sprig:#4d9d42,#8cc06a|미나리,쑥갓,쑥,참나물,돌나물,냉이,달래
+0|thin:#3f9440,#e8734a|부추,영양부추
+0|thin:#7a5a3a,#d8c39a|고사리,고비
+0|thin:#5fa548,#c98be0|아스파라거스,줄기콩,그린빈,고구마순,고구마줄기
+0|🥦|브로콜리
+0|herb:#f6f1dc,#9cc56e|콜리플라워
+0|🫑|피망,파프리카
+0|🌶️|홍고추,건고추,빨간고추
+0|chili:#4d9a3c,#2f6d2c|청양고추,풋고추,오이고추,고추,꽈리고추,아삭이고추
+0|🍆|가지
+0|🌽|옥수수,초당옥수수,콘
+0|🍅|토마토,대추토마토
+0|duo:#e2412f,#4b8b3a|방울토마토
+0|mush:#8a5a3a,#f1e4cf|표고버섯,표고,송이버섯
+0|mush:#d9b98a,#fbf6ea|새송이버섯,새송이,양송이버섯,양송이
+0|mush:#8f8a86,#efece6|느타리버섯,느타리
+0|enoki:#fdf6e3,#efe3c4|팽이버섯,팽이
+0|enoki:#7a5a44,#e9dcc6|만가닥버섯
+0|wave:#4a3a36,#7d6a62|목이버섯
+0|mush:#b98a5e,#f6ecd9|버섯
+0|bean:#7fb84f|완두콩,완두,풋콩,에다마메
+0|🍎|사과
+0|ball:#8bbf3f,#4b8b3a|청사과,매실,자두청
+0|ball:#e8cf86,#7a9a45|배,신고배,나주배
+0|🍌|바나나
+0|🍊|귤,감귤,오렌지,한라봉,천혜향,레드향,밀감
+0|🍋|레몬
+0|ball:#79b93c,#3f7d30|라임
+0|half:#f3b23c,#ef6f55,#ffc9b5|자몽
+0|🍓|딸기
+0|🍇|포도,거봉,머루
+0|duo:#9ccb4f,#7a9a45|샤인머스캣,청포도
+0|🍉|수박
+0|🍈|멜론
+0|long:#f2c632,#fff2b8|참외
+0|🍑|복숭아,백도,황도,천도
+0|ball:#7a2f5a,#4b8b3a|자두,푸룬
+0|duo:#d5525f,#5f9a45|앵두
+0|ball:#f5a94a,#5f9a45|살구
+0|🍒|체리
+0|ball:#ef8a2c,#5a8a3a|감,단감,홍시,연시
+0|half:#8a6b3a,#a4cf56,#3a3a2a|키위,참다래
+0|half:#f3c53a,#f7dc6a,#5a4a2a|골드키위
+0|🍍|파인애플
+0|🥭|망고
+0|🥥|코코넛
+0|half:#c23a4a,#e8606a,#ffd3cf|석류
+0|half:#5b2f5a,#d85a78,#ffe1c2|무화과
+0|half:#d13f6e,#fbf7f2,#333333|용과
+0|half:#3f6b34,#cfe08a|아보카도
+0|🫐|블루베리,아로니아
+0|duo:#c23a5a,#5f9a45|라즈베리,산딸기,복분자,크랜베리,오디
+0|duo:#8a3f2a,#6b8a45|대추
+0|sprig:#5fae45,#9cc56e|나물
+1|belly:#e8837c,#fbe9df|삼겹살,오겹살,대패삼겹,돼지갈비,등갈비
+1|steak:#df6f6d,#fbe6da|목살,돼지고기,안심,등심,항정살,가브리살,갈매기살
+1|cubes:#e07b76,#fbe3d8|앞다리살,뒷다리살,제육,수육용,보쌈용,찌개용
+1|rolls:#cf3f42,#fdeee4|차돌박이,우삼겹,샤브샤브,대패
+1|cubes:#a92f33,#e98a83|국거리,양지,사태,장조림용,소고기 국거리
+1|rolls:#b03538,#e9a59b|불고기감,불고기용,불고기,소고기 불고기감
+1|🥩|소고기,쇠고기,한우,스테이크,채끝,갈비살,살치살,부채살
+1|belly:#b23a3a,#f4ddd0|소갈비,LA갈비,갈비
+1|mince:#c9524e,#efb0a4|다짐육,다진고기,간고기,다진돼지고기,다진소고기
+1|bird:#f0c79a,#dca06a|닭백숙용,삼계탕용,백숙용,통닭,생닭,닭한마리,영계
+1|cubes:#f2c4a6,#fbe8da|닭볶음탕용,닭볶음탕,절단닭
+1|🍗|닭다리,닭다리살,닭고기,닭날개,닭봉,북채,치킨
+1|fillet:#f6cdb8,#fdeadf|닭가슴살,닭안심
+1|bird:#c98a52,#a5683a|오리고기,오리,훈제오리
+1|steak:#c9605c,#fbe6da|양고기,양갈비,족발,편육
+1|links:#6b3a34,#a5675c|순대,곱창,막창,대창
+1|stripe:#4f7f9c,#2b4a60|고등어,삼치,방어
+1|fish:#8fa6b5,#e8eef1|생선,도미,농어,우럭,민어,대구,명태,동태,생태,황태,아귀
+1|fish:#e6c35c,#fbf1cc|조기,굴비,참조기,부세
+1|fish:#e07f6a,#fbdcd0|적어,금태,붉은돔
+1|blade:#cfd6db,#8d9aa3|갈치,장어,붕장어,꽁치
+1|fillet:#f48a5c,#fcd0b8|연어,훈제연어
+1|fillet:#c33b45,#ea8f90|참치회,생참치
+1|fillet:#f3e6d8,#e3c8b0|가자미,광어,코다리,회
+1|small:#9fb0ba,#26323a|멸치,국물용멸치,잔멸치,뱅어포,디포리,실치
+1|🦑|오징어,한치,갑오징어
+1|shreds:#e9b98a,#fbe7cd|진미채,오징어채,쥐포,황태채,북어채,북어,마른오징어,건오징어
+1|🐙|문어,낙지,쭈꾸미,주꾸미
+1|🦐|새우,대하,건새우,칵테일새우,흰다리새우
+1|🦀|게,꽃게,대게,킹크랩
+1|🦞|랍스터,바닷가재
+1|🦪|굴,석화
+1|clam:#cdb798,#8c7558|조개,바지락,모시조개,백합,재첩,꼬막
+1|clam:#f0c9a8,#c98f66|가리비,관자
+1|mussel:#2f3644,#f0a45c|홍합
+1|mussel:#6d7a6a,#e8d6bb|전복,소라,골뱅이
+1|wave:#c96a4a,#f0b08f|미더덕,멍게,해삼
+1|bean:#ea6a3c|명란,날치알,연어알,알탕용,명란젓
+2|🥚|계란,달걀,유정란,특란
+2|egg2:#c9935f,#f2d9a8|맥반석계란,구운계란,훈제란,반숙란
+2|eggs:#f0dcc4,#9aa7a0|메추리알
+2|block:#fffef8,#f4efdf,#e2dbc5|두부,부침두부,찌개두부,모두부
+2|cup:#f6f1e0,#fffdf4|순두부,연두부
+2|slices:#e2b25c,#c98f3a|유부
+2|🥛|우유,저지방우유,생크림,휘핑크림
+2|carton:#6b4a35,#a87a55|초코우유,커피우유
+2|carton:#ea7d9a,#f6b9c8|딸기우유
+2|carton:#f0cb48,#f8e49a|바나나우유
+2|carton:#c9a878,#ead7b8|두유,아몬드우유,귀리우유
+2|cup:#f4f7fa,#ffffff|요거트,요구르트,그릭요거트,플레인요거트
+2|bottle:#f3d9b8,#e4573c,#3f9a55|야쿠르트,유산균음료
+2|🧀|치즈,슬라이스치즈,체다치즈,모짜렐라,파마산
+2|🧈|버터,마가린
+3|bowl:#8a5a3a,#d8432f|김치,배추김치,포기김치,묵은지,볶음김치,맛김치
+3|cubes:#e0533a,#fbe0cf|깍두기,총각김치,석박지
+3|bowl:#6f8a9a,#eef2e4|백김치,동치미,물김치
+3|leaf:#6d8a3a,#d8432f|갓김치,파김치,열무김치,부추김치
+3|slices:#f6d23c,#e0b41f|단무지
+3|jar:#a9b95a,#5f7f3a|피클,장아찌,오이지,할라피뇨
+3|curl:#e6b877,#c08a45|어묵,사각어묵
+3|🍢|오뎅,어묵탕,꼬치어묵
+3|sticks:#f58a6a,#fff3ea|맛살,크래미,게맛살
+3|links:#d2583f,#f3a48c|소시지,비엔나,비엔나소시지,프랑크,후랑크
+3|belly:#d9626a,#f8c9c0|베이컨
+3|slices:#f0a5a0,#d9807c|햄,슬라이스햄,살라미
+3|block:#f2a9a0,#e58d85,#cf7670|스팸,리챔,런천미트,통조림햄
+3|tin:#d8a43a,#2f6fb0|참치캔,참치,참치통조림
+3|tin:#b7bec4,#c94a3a|통조림,꽁치통조림,고등어통조림,번데기
+3|tin:#8fb84f,#f3d24a|옥수수캔,스위트콘,콘옥수수
+3|tin:#e9a33c,#fbe0a5|황도캔,과일통조림,파인애플캔
+3|moon:#fbf3e0,#d8c39a|만두,물만두,군만두,교자,왕만두,딤섬
+3|cutlet:#dc9a42,#b8742a|돈까스,돈가스,치킨까스,생선까스,튀김
+3|cutlet:#e0a24a,#f6d28a|너겟,치킨너겟,텐더
+3|🍟|감자튀김,냉동감자
+3|🍕|피자
+3|🍔|햄버거,버거
+3|🌭|핫도그
+3|cake:#e6bd6a,#c08d3a|부침개,전,빈대떡,해물파전,동그랑땡
+3|bag:#d8432f,#fbe0cf|떡볶이,밀키트,즉석식품,냉동식품
+3|bowl:#3a3a3a,#e07a3a|찌개,국,탕,곰탕,사골
+3|bag:#e9c46a,#7a4a2a|카레,짜장,3분카레,3분짜장,하이라이스
+3|bowl:#e9e4d8,#f0d9a0|죽,수프,스프
+3|block:#c9b48a,#b39c70,#977f54|도토리묵,묵,청포묵
+4|sack:#e8dcc0,#ffffff|쌀,백미,찹쌀
+4|sack:#d9c49a,#a97b45|현미,잡곡,보리,귀리,오트밀,퀴노아
+4|sack:#c9b0b8,#4a2f45|흑미,수수,조
+4|🍚|밥,햇반,즉석밥,쌀밥
+4|bean:#e3c27a|콩,메주콩,병아리콩,렌틸콩
+4|bean:#3a3336|검은콩,서리태,흑태
+4|bean:#8f3a34|팥,강낭콩
+4|bean:#7fa84a|녹두
+4|curl:#f4cf6a,#d9a53a|라면,신라면,진라면,너구리,안성탕면,컵라면,사리면,라면사리
+4|bowl:#3a3234,#4a3028|짜파게티,짜장면
+4|bowl:#d8432f,#f0c25a|불닭볶음면,비빔면,쫄면
+4|noodle:#fbf4df,#e4573c|소면,국수,중면,잔치국수
+4|noodle:#efd9a5,#4f8f4f|칼국수,우동,생면
+4|noodle:#8f7a66,#5a7a4a|메밀면,메밀국수,소바,냉면
+4|noodle:#cfd3cf,#6f8fa0|당면,쌀국수,곤약면,실곤약
+4|🍝|파스타,스파게티,스파게티면,펜네,마카로니
+4|sheet:#1f2f2a,#3f5a4a|김,조미김,재래김,김밥김,돌김,곱창김,파래김,도시락김
+4|wave:#2f5a40,#5f8f68|미역,건미역,다시마,톳,미역줄기,매생이,파래,해초
+4|sticks:#fdfaf2,#e9e1cf|떡,가래떡,떡볶이떡,떡국떡,절편
+4|cake:#9ab85a,#6f8a3a|송편,쑥떡,인절미,찹쌀떡
+4|sack:#fbf7ee,#d8cdb2|밀가루,박력분,중력분,강력분,전분,감자전분,찹쌀가루
+4|bag:#f0cf6a,#fdf6dd|부침가루,튀김가루,빵가루,핫케이크가루
+4|slices:#fbf9f2,#ded9c8|라이스페이퍼,월남쌈,만두피,또띠아
+4|🌰|밤,군밤
+4|🥜|땅콩
+4|nut:#c98f55,#8f5f30|아몬드,호두,견과류,견과,캐슈넛,피스타치오,잣,마카다미아
+4|duo:#5a2f45,#8a6a45|건포도,건과일
+5|🍞|식빵,빵
+5|🥐|크루아상
+5|🥖|바게트
+5|🥯|베이글
+5|🥪|샌드위치
+5|🍩|도넛,도너츠
+5|🧇|와플
+5|🥞|팬케이크,핫케이크
+5|🍰|케이크,케익
+5|🧁|머핀,컵케이크
+5|🥮|호빵,찐빵,단팥빵,붕어빵,호떡
+5|🍪|쿠키,과자,비스킷,크래커
+5|bag:#f0b43a,#fbe9b8|감자칩,포테이토칩,스낵,새우깡,나쵸
+5|🍿|팝콘
+5|🍫|초콜릿,초코,초코바,초코파이
+5|🍬|사탕,캔디,캐러멜,껌
+5|bean:#e2607f|젤리,구미
+5|bar:#6b3a4a,#a5677a|양갱,약과,강정,에너지바,단백질바
+5|🍮|푸딩
+5|🍨|아이스크림,하겐다즈
+5|ice:#f5a3b5,#fbd3dc|아이스바,하드,쮸쮸바
+5|🥣|시리얼,그래놀라,콘플레이크
+5|🍱|도시락,김밥,삼각김밥
+6|🍺|맥주,생맥주,병맥주
+6|can:#e0a92c,#fdf7e3|캔맥주,무알콜맥주
+6|bottle:#4f9f6a,#eaf6ec,#3a7a50|소주,참이슬,처음처럼
+6|bottle:#f7f3e6,#d8c9a0,#6fa06a|막걸리,동동주
+6|🍶|청주,사케,약주
+6|🍷|와인,레드와인,화이트와인
+6|🍾|샴페인,스파클링와인
+6|🥃|위스키,양주,브랜디
+6|🍹|칵테일,하이볼
+6|can:#d1242f,#ffffff|콜라,코카콜라,제로콜라
+6|bottle:#8fd0a8,#2f8f5a,#2f8f5a|사이다,칠성사이다
+6|can:#f08a24,#fff0d8|환타,탄산음료,음료,음료수,에너지드링크
+6|bottle:#c9e6f5,#4a9fd0,#2f7fb8|생수,물,삼다수
+6|bottle:#d5eef0,#66b8a8,#4a9a8a|탄산수,토닉워터
+6|bottle:#a9d8f0,#2f6fc0,#ffffff|이온음료,포카리,포카리스웨트,게토레이
+6|🧃|주스,쥬스,오렌지주스,사과주스,포도주스
+6|☕|커피,아메리카노,라떼
+6|bag:#6b4632,#e9d3b5|믹스커피,커피믹스,원두,캡슐커피
+6|🍵|녹차,말차,둥굴레차
+6|bottle:#b9743a,#f3e0bd,#7a4a2a|보리차,옥수수차,홍차,아이스티,매실청
+6|jar:#f0b53a,#c98a24|유자차,유자청,레몬청,생강차,대추차,과일청
+6|bowl:#e9e1cf,#f2e2b8|식혜,수정과
+7|tub:#c62f24,#a32018|고추장,초고추장
+7|tub:#a8763a,#7a5226|된장,청국장,미소
+7|tub:#5f8a3a,#c8553a|쌈장
+7|bottle:#4a2a1f,#d8432f,#d8432f|간장,국간장,진간장,양조간장,조선간장
+7|bottle:#c98a2c,#f6e3b0,#c0392b|참기름,들기름
+7|bottle:#f3d35a,#ffffff,#e0a92c|식용유,카놀라유,포도씨유,해바라기유,콩기름,기름
+7|bottle:#a9b94a,#f1f3dc,#4f6b2f|올리브유,올리브오일
+7|bottle:#f3efe0,#7fb0d0,#3f7fb0|식초,사과식초,맛술,미림,요리술
+7|bottle:#d9a441,#fbe9c0,#c0392b|올리고당,물엿,조청,시럽,메이플시럽,매실액
+7|bottle:#b98a5a,#efe0c6,#3f6b8f|액젓,멸치액젓,까나리액젓,참치액
+7|jar:#e59a80,#c0392b|새우젓,젓갈,오징어젓
+7|🧂|소금,맛소금,꽃소금,천일염
+7|shaker:#3b3634,#6f6a66|후추,후춧가루
+7|shaker:#c8321f,#8f1f14|고춧가루
+7|shaker:#e9d2a0,#b0884a|깨,참깨,통깨,깨소금,들깨,들깻가루
+7|sack:#f7f7f4,#c9d3da|설탕,백설탕
+7|sack:#c99a63,#8a5f33|흑설탕,황설탕
+7|🍯|꿀
+7|squeeze:#d32f24,#ffffff|케첩,케찹
+7|squeeze:#fbf3cf,#e5b52c|마요네즈,마요
+7|squeeze:#e8b62c,#8a5f1a|머스터드,겨자,허니머스터드
+7|bottle:#6b3324,#f0d9b0,#2a2a2a|굴소스,소스,돈까스소스,스테이크소스,데리야끼소스
+7|bottle:#e2502f,#3f9a4a,#3f9a4a|핫소스,스리라차,칠리소스
+7|jar:#d8402c,#f0efe8|토마토소스,스파게티소스,파스타소스
+7|jar:#c9356a,#f3e2d0|잼,딸기잼,땅콩버터
+7|jar:#8fae4a,#f1ead0|페스토,와사비,고추냉이
+7|bottle:#f1e8c8,#7fae5a,#7fae5a|드레싱,샐러드드레싱
+7|bag:#e8d9b0,#b5583a|다시다,조미료,미원,치킨스톡,코인육수,육수
+7|shaker:#c9862e,#8a5a1f|카레가루,계피,시나몬,강황
+7|chili:#c8321f,#5f8a3a|페페론치노
+8|roll:#f7f7f5,#cfcac0|휴지,두루마리휴지,화장지
+8|roll:#eef3f7,#9fb8c9|키친타월,키친타올
+8|box:#7fb7dd,#ffffff|티슈,물티슈,갑티슈,미용티슈
+8|roll:#cfe4ee,#7fa3b5|랩,호일,쿠킹호일,위생봉투,지퍼백,비닐봉투,쓰레기봉투,종량제봉투
+8|squeeze:#58b86a,#f3d24a|주방세제,퐁퐁,세제
+8|bottle:#6fa8e0,#ffffff,#2f6fc0|세탁세제,섬유유연제,락스
+8|bottle:#f0a8c0,#ffffff,#d8708f|샴푸,린스,바디워시,로션
+8|🧼|비누
+8|🪥|칫솔
+8|squeeze:#f4f7fa,#3f8fd0|치약
+8|🧽|수세미
+8|🧤|고무장갑,장갑
+8|🔋|건전지,배터리
+8|💡|전구
+8|🐶|강아지사료,개사료,애견간식
+8|🐱|고양이사료,고양이간식,츄르
+8|jar:#f4f1ea,#2f4a6f|보충제,프로틴,단백질,단백질보충제
+8|💊|영양제,비타민,약,유산균
+8|👶|기저귀,분유
+8|🌼|꽃`;
+const ICMAP=new Map(ICON.split('\n').flatMap(l=>{const[c,g,n]=l.split('|');return n.split(',').map(x=>[x.replace(/\s/g,''),{c:+c,g}])}));
+// 이름에 들어 있는 가장 긴 재료를 찾는다. 길이가 같으면 뒤에 나온 말(김치만두는 만두)을 따른다. 한 글자 이름은 똑같을 때만 맞춘다
+const icMemo={},iconOf=n=>icMemo[n]??=(()=>{const f=s=>{s=s.replace(/\(.*?\)/g,'').replace(/\s/g,'');if(ICMAP.has(s))return ICMAP.get(s);let b=null,bl=0,bp=-1;for(const[k,v]of ICMAP)if(k.length>1){const p=s.lastIndexOf(k);if(p>=0&&(k.length>bl||k.length===bl&&p>bp)){b=v;bl=k.length;bp=p}}return b};return f(n)||n.split(/\s+/).map(w=>ICMAP.get(w)).find(Boolean)||f(canon(n))||{}})();
+const drawIc=g=>{const[s,c]=g.split(':');return SHP[s]?`<svg viewBox="0 0 32 32" width="1em" height="1em" class="ic" stroke="#0003" stroke-width=".8" stroke-linejoin="round">${SHP[s](...c.split(','))}</svg>`:g};
+const catOf=n=>{const h=iconOf(n).c;if(h!=null)return h;const k=canon(n);return /맥주|소주|막걸리|와인|위스키|청주|하이볼|음료|콜라|사이다|주스|쥬스|탄산|생수|^물$|커피|두유|식혜|(녹|홍|보리|옥수수|유자)차$/.test(k)?6:/^(꽃|맛)?소금$|후추|설탕|(고추|된|쌈|간|초)장$|고춧가루|식초|액젓|새우젓|식용유|올리브유|카놀라유|기름$|올리고당|물엿|케첩|마요네즈|소스$|맛술|미림|^꿀$|깨$/.test(k)?7:/계란|달걀|두부|우유|치즈|요거트|요구르트|버터/.test(k)?2:/김치|어묵|소시지|햄|만두|스팸|참치|통조림|베이컨|돈까스|단무지|캔$/.test(k)?3:/고기|삼겹|목살|갈비|닭|오리|정육|차돌|고등어|오징어|멸치|진미채|생선|새우|갈치|연어|조개|바지락|명태|동태|문어|낙지|게$/.test(k)?1:/^쌀|현미|잡곡|라면|소면|국수|파스타|당면|미역|^김$|다시마|밀가루|부침가루|^떡|빵|콩$/.test(k)?4:VEG.includes(k)||/나물|상추|배추|고추|호박|버섯|채소|쌈|파$|미나리|쑥갓|토마토|사과|바나나|귤|배$|포도|딸기|과일|고구마|옥수수|레몬|수박|참외|복숭아/.test(k)?0:8},emo=n=>drawIc(iconOf(n).g||CATS[catOf(n)][1]);
 const dayHtml=(d,full)=>`<div class="day ${d===today()?'t':d<today()?'past':''} ${full?'full':''}"><div><h3>${DOW[pd(d).getDay()]}요일<small>${md(d)}${d===today()?', 오늘':''}</small></h3></div>${MEALS.map((m,i)=>`<div class="meal"><span>${m}</span><div>${slot(d,i).map((x,j)=>{const r=recs()[x.r],n=r&&!x.ok&&d>=today()?miss(r).length:0;return`<button class="dish ${x.ok?'done':''}" data-a="dish" data-id="${d}_${i}_${j}">${esc(x.n)}${x.ok?'<small>만들었음</small>':n?`<small class="red">재료 ${n}개 부족</small>`:full&&r&&d>=today()?'<small>재료 있음</small>':''}${full&&x.w?`<small>${whoLab(x.w)} 메뉴</small>`:''}</button>`}).join('')}${tagOf(d,i)}<button class="plus" data-a="pick" data-id="${d}_${i}" aria-label="${md(d)} ${m}에 추가">+</button></div></div>`).join('')}</div>`;
 const monthHtml=()=>{const L=monthDays(sel.slice(0,7)),pad=(pd(L[0]).getDay()+6)%7;return`<div class="mon">${[...'월화수목금토일'].map(x=>`<span>${x}</span>`).join('')}${'<i></i>'.repeat(pad)}${L.map(d=>{const n=[0,1,2].map(m=>slot(d,m).length>0),c=n.filter(Boolean).length;return`<button data-a="day" data-id="${d}" class="${d===today()?'t':''}" aria-pressed="${d===sel}" aria-label="${md(d)}, 식단 ${c}끼">${+d.slice(8)}<em>${n.map(x=>x?'<u></u>':'').join('')}</em></button>`}).join('')}</div>${dayHtml(sel,true)}`};
 const week=()=>[...Array(7)].map((_,i)=>plus(mon(),i));
@@ -460,7 +823,7 @@ function render(){if(!ready)return;redraw('prot',protBox);redraw('led',ledBox);r
   $('fst').innerHTML=I.length?`<button class="${adF?'':'p huge'}" ${adF?'style="width:100%;margin-bottom:12px"':''} data-a="addf" aria-expanded="${adF}">${adF?'닫기':'재료 추가하기'}</button>`:`<div class="note first"><b>냉장고가 비어 있습니다</b><p>집에 있는 재료를 한 번만 체크해 두면, 다음부터는 새로 산 것만 추가하면 됩니다.</p><button class="p huge" data-a="chk">처음 냉장고 수량 체크하기</button><button class="x" data-a="addf">재료 하나씩 넣기</button></div>`;
   $('addp').hidden=!adF;const n=p=>I.filter(x=>x.p===p).length;if(pf&&!n(pf))pf='';
   $('ptabs').innerHTML=I.length?['',...['냉장','냉동','실온'].filter(n)].map(p=>`<button data-a="place" data-id="${p}" aria-pressed="${p===pf}">${p||'전체'} ${p?n(p):I.length}</button>`).join(''):'';
-  const V=I.filter(x=>!pf||x.p===pf),tile=x=>`<button class="tile ${near(x.i)?'near':''}" data-a="${x.a}" data-id="${esc(x.k)}"><i aria-hidden="true">${x.c<0?'🍱':emo(x.i.n)}</i><b>${esc(x.i.n)}</b><span>${x.c<0?'밑반찬':x.i.q==null?'있음':esc(amt(x.i))}${!pf&&x.p==='냉동'?', 냉동':''}</span>${life(x.i.e,x.i.est)}</button>`,G=(h,L)=>L.length?`<h3>${h}</h3><div class="tiles">${L.map(tile).join('')}</div>`:'';
+  const V=I.filter(x=>!pf||x.p===pf),tile=x=>`<button class="tile ${near(x.i)?'near':''}" data-a="${x.a}" data-id="${esc(x.k)}"><i aria-hidden="true">${x.c<0&&!iconOf(x.i.n).g?'🍱':emo(x.i.n)}</i><b>${esc(x.i.n)}</b><span>${x.c<0?'밑반찬':x.i.q==null?'있음':esc(amt(x.i))}${!pf&&x.p==='냉동'?', 냉동':''}</span>${life(x.i.e,x.i.est)}</button>`,G=(h,L)=>L.length?`<h3>${h}</h3><div class="tiles">${L.map(tile).join('')}</div>`:'';
   $('fridges').innerHTML=G('먼저 드세요',V.filter(x=>near(x.i)))+G('밑반찬',V.filter(x=>x.c<0&&!near(x.i)))+CATS.map(([h],c)=>G(h,V.filter(x=>x.c===c&&!near(x.i)))).join('')}
  if(tab==='shop'){const {F,L,N,U}=shopParts(),g=[...F,...L].filter(x=>x[1].ok).length,W=week(),any=W.some(d=>d>=today()&&[0,1,2].some(m=>slot(d,m).length));
   const li=(k,s,why)=>{const pl=s.ok?'':priceLine(s),dv=!k;const mk=k||s.n+s.u;return`<li class="${mk===mo?'op':''}"><label><input type="checkbox" ${dv?`id="g-${esc(fine(s.n)+s.u)}" data-g="${esc(JSON.stringify([s.n,s.q,s.u]))}"`:`id="c-${esc(k)}" data-c="${esc(k)}"`} ${s.ok?'checked':''}><span><span class="${s.ok?'got':''}">${esc(kindLab(s.n)+lab(s))}</span>${why?`<small class="why">${esc(why)}</small>`:''}</span></label><button class="x dots" data-a="more" data-id="${esc(mk)}" aria-expanded="${mk===mo}" aria-label="${esc(s.n)} 더 보기">⋯</button>${pl?`<p class="pl">${pl}</p>`:''}<div class="act"><button data-a="price" data-id="${esc(s.n)}" data-u="${esc(s.u)}" aria-label="${esc(s.n)} 마트별 가격">마트별 가격</button>${dv?`<button data-a="have" data-id="${esc(JSON.stringify([s.n,s.q,s.u]))}" aria-label="${esc(s.n)} 집에 있음">집에 있음</button>`:`<button data-a="sdel" data-id="${esc(k)}" aria-label="${esc(s.n)} 삭제">삭제</button>`}</div></li>`};
