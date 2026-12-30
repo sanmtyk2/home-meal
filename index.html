@@ -405,14 +405,14 @@ function render(){if(!ready)return;redraw('prot',protBox);redraw('led',ledBox);r
 const ytA=r=>`<a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(r.n+' 레시피')}" aria-label="유튜브에서 ${esc(r.n)} 레시피 검색"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#f00"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></a>`;
 const body=(r,m)=>`<div class="ing">${r.g.map(g=>`<span class="${m.some(x=>x.n===g.n)?'no':''}">${esc(lab(g))}</span>`).join('')}</div><div class="how">${r.s||r.h?`<details><summary>양념과 만드는 법${ytA(r)}</summary>${r.s?`<p class="mut">${esc(r.s)}</p>`:''}<p class="steps">${esc(r.h)}</p></details>`:`<p>만드는 법 영상${ytA(r)}</p>`}</div>`;
 // 창
-const D=$('dlg'),DC=$('dc');let sub=null,top='',ST=[];
+const D=$('dlg'),DC=$('dc');let sub=null,top='',ST=[],ot=0;
 // 창에서 다른 창으로 넘어가면 앞 창을 적던 내용 그대로 쌓아 두고, 뒤로가기로 돌아온다. 이미 지나온 창을 다시 열면 그 단계로 돌아간 것으로 본다
-function open(t,h,fn){if(!D.open)ST=[];else if(t!==top){const i=ST.findIndex(x=>x.t===t);if(i>=0)ST.length=i;else{const y=D.scrollTop,f=document.activeElement;ST.push({t:top,s:sub,y,f,n:[...DC.childNodes]})}}
+function open(t,h,fn){ot=Date.now();if(!D.open)ST=[];else if(t!==top){const i=ST.findIndex(x=>x.t===t);if(i>=0)ST.length=i;else{const y=D.scrollTop,f=document.activeElement;ST.push({t:top,s:sub,y,f,n:[...DC.childNodes]})}}
  DC.replaceChildren();DC.innerHTML=`<div class="head" style="margin:0">${ST.length?`<button class="bk" data-a="back" aria-label="뒤로가기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:''}<h2>${esc(t)}</h2><button class="x" data-a="close">닫기</button></div>${h}`;top=t;sub=fn;if(!D.open){D.showModal();if(!$('toast').hidden)D.append($('toast'))}D.scrollTop=0}
 function back(){const p=ST.pop();if(!p)return D.close();DC.replaceChildren(...p.n);top=p.t;sub=p.s;render();(p.f?.isConnected&&D.contains(p.f)?p.f:D.querySelector('.head button')).focus({preventScroll:true});D.scrollTop=p.y}
 D.addEventListener('close',()=>{if(!D.open)document.body.append($('toast'))});
 // 접힌 내용을 펼치면 화면 아래로 숨지 않게 올려 준다
-D.addEventListener('toggle',e=>{if(e.target.open)e.target.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},true);
+D.addEventListener('toggle',e=>{if(e.target.open&&Date.now()-ot>400)e.target.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},true);
 // 휴대폰의 뒤로가기와 Esc도 한 단계씩 돌아간다
 D.addEventListener('cancel',e=>{if(e.target===D&&ST.length){e.preventDefault();back()}});
 const UNITS=[...new Set(['개','봉','팩','단','모','캔','병','망','통','포기','마리','장','판','묶음','박스','g','kg','ml','L',...PRE.map(p=>p.u)].filter(Boolean))];
