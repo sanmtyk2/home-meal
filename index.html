@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>우리집 식단 관리 시험용</title>
+<title>우리집 식단 관리</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#ffd23f">
 <meta name="claude:search" content="냉장고 재료, 장보기 목록, 주간 식단표, 밑반찬을 함께 관리하는 한국어 집밥 앱. 가진 재료로 만들 수 있는 요리를 보여주고, 식단에 모자란 재료를 장보기에 담고, 산 재료를 냉장고로 옮긴다. 세 마트에서 본 가격을 적어 재료별, 합계별로 비교한다. LG와 삼성 냉장고 종류를 골라 칸별로 재료를 정리한다. 노란 머리띠와 냉장고 그림이 있는 화면. 식단표, 냉장고 관리, meal planner, pantry tracker.">
@@ -993,7 +993,7 @@ function sample(){const T=today(),o={items:{},plan:{},care:{cfg:{goal:120,low:20
  const R=recs(),P=(d,m,...x)=>o.plan[plus(T,d)+'_'+m]={d:plus(T,d),m,x:x.flatMap(n=>{const r=Object.keys(R).find(k=>R[k].n===n);return r?[{n,r}]:[]})};P(0,1,'간장계란밥');P(0,2,'계란국','시금치나물');P(1,2,'고등어구이','멸치볶음');P(2,2,'된장찌개');return o}
 async function start(h){h=h||{};if(h.f){HF.forEach((i,n)=>$(i).value=h.f[n]);for(const i of['fu','su'])if(!$(i).value)$(i).value='개';fpw=h.f[3]}if(h.tab){tab=h.tab;wk=h.wk||0;kind=h.kind||kind}
  null?.hot?.snapshot?.(()=>({tab,wk,kind,f:HF.map(i=>$(i).value)}));
- if(!null){Object.assign(S,readL()||sample());ready=true;addEventListener('storage',e=>{if(e.key===KEY)syncL()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncL();if(home){if(es?.readyState!==1)link();flush()}}});if(CLOUD){const h=ls(HK);if(h&&isKey(h)){home=h;link()}addEventListener('online',()=>{link();flush()})}$('msg').textContent='로그인 없이 쓰는 시험용입니다. 적은 내용은 지금 쓰는 휴대폰(브라우저)에만 저장됩니다.';note();return route()}
+ if(!null){Object.assign(S,readL()||sample());ready=true;addEventListener('storage',e=>{if(e.key===KEY)syncL()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncL();if(home){if(es?.readyState!==1)link();flush()}}});if(CLOUD){const h=ls(HK);if(h&&isKey(h)){home=h;link()}addEventListener('online',()=>{link();flush()})}$('msg').textContent='로그인 없이 씁니다. 적은 내용은 지금 쓰는 휴대폰(브라우저)에만 저장됩니다.';note();return route()}
 }
 null?.hot?.ready?null.hot.ready(start):start(null?.hot?.data);
 }</script></body></html>
